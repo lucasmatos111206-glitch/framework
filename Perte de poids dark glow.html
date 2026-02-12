@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framework de Perte de Poids Structurée - Dark Glow Edition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #e4e4e7;
+            background: #09090b;
+            padding: 0;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #09090b;
+        }
+        
+        .header {
+            background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+            color: #fafafa;
+            padding: 80px 50px;
+            text-align: center;
+            border-bottom: 1px solid #27272a;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(59, 130, 246, 0.15),
+                inset 0 1px 0 rgba(59, 130, 246, 0.2);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+        }
+        
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fafafa 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+            filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.2));
+        }
+        
+        .header .subtitle {
+            font-size: 1.25em;
+            color: #a1a1aa;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        .header .price {
+            font-size: 0.95em;
+            color: #3b82f6;
+            margin-top: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .content {
+            padding: 60px 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .summary {
+            background: #18181b;
+            border-left: 3px solid #3b82f6;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-radius: 0;
+            border-top: 1px solid #27272a;
+            border-bottom: 1px solid #27272a;
+            position: relative;
+            box-shadow: 
+                -3px 0 20px rgba(59, 130, 246, 0.3),
+                0 4px 20px rgba(0, 0, 0, 0.3),
+                inset 1px 0 0 rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .summary:hover {
+            box-shadow: 
+                -3px 0 30px rgba(59, 130, 246, 0.5),
+                0 8px 30px rgba(0, 0, 0, 0.5),
+                inset 1px 0 0 rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .summary h2 {
+            color: #fafafa;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        .summary ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .summary li {
+            padding: 14px 0 14px 30px;
+            position: relative;
+            font-size: 1em;
+            color: #d4d4d8;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        .summary li:last-child {
+            border-bottom: none;
+        }
+        
+        .summary li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 1.2em;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1px;
+            margin: 40px 0;
+            background: #27272a;
+            border: 1px solid #27272a;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .stat-card {
+            background: #18181b;
+            color: #fafafa;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            background: #1e1e23;
+            box-shadow: 
+                inset 0 0 30px rgba(59, 130, 246, 0.1),
+                0 0 20px rgba(59, 130, 246, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+        
+        .stat-card h3 {
+            font-size: 3.5em;
+            margin-bottom: 12px;
+            color: #3b82f6;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-card p {
+            color: #a1a1aa;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section {
+            margin-bottom: 1px;
+            background: #27272a;
+        }
+        
+        .section-header {
+            background: #18181b;
+            color: #fafafa;
+            padding: 28px 40px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            position: relative;
+            box-shadow: inset 0 0 0 rgba(59, 130, 246, 0);
+        }
+        
+        .section-header:hover {
+            background: #1e1e23;
+            border-left-color: #3b82f6;
+            box-shadow: 
+                -3px 0 15px rgba(59, 130, 246, 0.3),
+                inset 1px 0 30px rgba(59, 130, 246, 0.05);
+            transform: translateX(3px);
+        }
+        
+        .section-header h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        .section-header .toggle {
+            font-size: 1.5em;
+            transition: all 0.3s;
+            color: #71717a;
+        }
+        
+        .section-header:hover .toggle {
+            color: #3b82f6;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .section-header.active {
+            border-left-color: #3b82f6;
+            box-shadow: 
+                -3px 0 20px rgba(59, 130, 246, 0.4),
+                inset 1px 0 30px rgba(59, 130, 246, 0.1);
+        }
+        
+        .section-header.active .toggle {
+            transform: rotate(180deg);
+            color: #3b82f6;
+        }
+        
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .section-content.active {
+            max-height: 15000px;
+        }
+        
+        .section-inner {
+            padding: 50px 40px;
+            background: #09090b;
+            border-left: 3px solid #3b82f6;
+            box-shadow: -3px 0 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        .alert {
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0;
+            border-left: 3px solid;
+            background: #18181b;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .alert:hover {
+            transform: translateX(3px);
+            box-shadow: 
+                -3px 0 20px currentColor,
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .alert-danger {
+            border-color: #ef4444;
+        }
+        
+        .alert-danger:hover {
+            box-shadow: 
+                -3px 0 20px rgba(239, 68, 68, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .alert-success {
+            border-color: #10b981;
+        }
+        
+        .alert-success:hover {
+            box-shadow: 
+                -3px 0 20px rgba(16, 185, 129, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .alert-warning {
+            border-color: #f59e0b;
+        }
+        
+        .alert-warning:hover {
+            box-shadow: 
+                -3px 0 20px rgba(245, 158, 11, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .alert-info {
+            border-color: #3b82f6;
+        }
+        
+        .alert-info:hover {
+            box-shadow: 
+                -3px 0 20px rgba(59, 130, 246, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .alert h4 {
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.15em;
+            color: #fafafa;
+        }
+        
+        .alert p {
+            color: #d4d4d8;
+            line-height: 1.7;
+        }
+        
+        .alert ul {
+            margin-left: 25px;
+            margin-top: 15px;
+            color: #d4d4d8;
+        }
+        
+        .calculator {
+            background: #18181b;
+            padding: 35px;
+            margin: 40px 0;
+            border: 1px solid #27272a;
+            border-left: 3px solid #3b82f6;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 
+                -3px 0 15px rgba(59, 130, 246, 0.2),
+                0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .calculator:hover {
+            box-shadow: 
+                -3px 0 25px rgba(59, 130, 246, 0.4),
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                inset 0 0 30px rgba(59, 130, 246, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .calculator h4 {
+            color: #fafafa;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #d4d4d8;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #27272a;
+            background: #09090b;
+            color: #fafafa;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 
+                0 0 0 3px rgba(59, 130, 246, 0.1),
+                inset 0 0 20px rgba(59, 130, 246, 0.05);
+        }
+        
+        .btn {
+            background: #3b82f6;
+            color: #fafafa;
+            padding: 14px 32px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 20px rgba(59, 130, 246, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover {
+            background: #2563eb;
+            box-shadow: 
+                0 0 30px rgba(59, 130, 246, 0.6),
+                0 6px 20px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 30px;
+            background: #09090b;
+            border: 1px solid #27272a;
+            border-left: 3px solid #10b981;
+            box-shadow: 
+                -3px 0 15px rgba(16, 185, 129, 0.3),
+                0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .result h5 {
+            color: #10b981;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+        
+        .result p {
+            color: #d4d4d8;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border: 1px solid #27272a;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        th {
+            background: #18181b;
+            color: #fafafa;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: inset 0 -1px 0 rgba(59, 130, 246, 0.2);
+        }
+        
+        tbody tr {
+            background: #09090b;
+            transition: all 0.2s;
+        }
+        
+        tbody tr:hover {
+            background: #18181b;
+            box-shadow: inset 3px 0 0 #3b82f6;
+        }
+        
+        .bad {
+            color: #ef4444;
+            font-weight: 500;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+        }
+        
+        .good {
+            color: #10b981;
+            font-weight: 500;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 18px;
+            margin: 2px 0;
+            background: #18181b;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            box-shadow: inset 0 0 0 rgba(59, 130, 246, 0);
+        }
+        
+        .checklist li:hover {
+            background: #1e1e23;
+            border-left-color: #3b82f6;
+            box-shadow: 
+                -3px 0 15px rgba(59, 130, 246, 0.3),
+                inset 1px 0 20px rgba(59, 130, 246, 0.05);
+            transform: translateX(3px);
+        }
+        
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 18px;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #3b82f6, transparent);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding: 28px;
+            background: #18181b;
+            border-left: 1px solid #27272a;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .timeline-item:hover {
+            background: #1e1e23;
+            box-shadow: 
+                -3px 0 20px rgba(59, 130, 246, 0.2),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+            transform: translateX(3px);
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -41px;
+            top: 35px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid #09090b;
+            box-shadow: 
+                0 0 0 2px #3b82f6,
+                0 0 15px rgba(59, 130, 246, 0.8);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 0 2px #3b82f6,
+                    0 0 15px rgba(59, 130, 246, 0.8);
+            }
+            50% {
+                box-shadow: 
+                    0 0 0 2px #3b82f6,
+                    0 0 25px rgba(59, 130, 246, 1);
+            }
+        }
+        
+        .timeline-item h4 {
+            color: #3b82f6;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        
+        .timeline-item p {
+            color: #d4d4d8;
+            line-height: 1.7;
+        }
+        
+        .formula {
+            background: #18181b;
+            color: #3b82f6;
+            padding: 30px;
+            margin: 35px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.15em;
+            border: 1px solid #27272a;
+            border-left: 3px solid #3b82f6;
+            letter-spacing: 0.02em;
+            box-shadow: 
+                -3px 0 15px rgba(59, 130, 246, 0.3),
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(59, 130, 246, 0.05);
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .final-checklist {
+            background: #18181b;
+            color: #fafafa;
+            padding: 60px 50px;
+            margin-top: 60px;
+            border: 1px solid #27272a;
+            border-left: 3px solid #3b82f6;
+            box-shadow: 
+                -3px 0 25px rgba(59, 130, 246, 0.4),
+                0 8px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 40px rgba(59, 130, 246, 0.05);
+        }
+        
+        .final-checklist h2 {
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 2.2em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .final-checklist .checklist li {
+            background: #09090b;
+            color: #fafafa;
+            border: 1px solid #27272a;
+        }
+        
+        .final-checklist .checklist li:hover {
+            background: #18181b;
+            border-color: #3b82f6;
+            box-shadow: 
+                0 0 20px rgba(59, 130, 246, 0.2),
+                inset 0 0 20px rgba(59, 130, 246, 0.05);
+        }
+        
+        h3 {
+            color: #fafafa;
+            margin: 35px 0 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .section-content {
+                max-height: none !important;
+            }
+            .btn {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            .content {
+                padding: 30px 25px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .section-inner {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FRAMEWORK DE PERTE DE POIDS STRUCTURÉE</h1>
+            <div class="subtitle">
+                Le protocole scientifique pour perdre 10-30kg<br>
+                sans perdre de muscle ni reprendre le poids
+            </div>
+            <div class="price">Valeur : 997€ • Destiné aux hommes 20-35 ans</div>
+        </div>
+
+        <div class="content">
+            <div class="summary">
+                <h2>Résumé Exécutif</h2>
+                <p style="font-size: 1.05em; margin-bottom: 25px; color: #d4d4d8;">
+                    <strong style="color: #fafafa;">Le problème :</strong> La majorité des personnes perdent 1 kg/mois, stagnent rapidement et reprennent le poids perdu. Résultat : un objectif de -20 kg peut prendre 2 ans... ou ne jamais être atteint durablement.
+                </p>
+                
+                <p style="font-size: 1.05em; margin-top: 30px; margin-bottom: 20px; color: #fafafa;"><strong>La solution :</strong></p>
+                <ul>
+                    <li>Perte de 0,5 à 1% du poids corporel par semaine</li>
+                    <li>Déficit calorique contrôlé et progressif (15-25%)</li>
+                    <li>Protection musculaire via protéines élevées (2,2 g/kg)</li>
+                    <li>Maintien des glucides pour performance</li>
+                    <li>Ajustements bi-hebdomadaires basés sur données objectives</li>
+                    <li>Stratégie de sortie structurée pour éviter l'effet rebond</li>
+                </ul>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>0,5-1%</h3>
+                        <p>Perte hebdomadaire optimale</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2,2g/kg</h3>
+                        <p>Protéines quotidiennes</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>14 jours</h3>
+                        <p>Fréquence d'ajustement</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>1. Pourquoi la Plupart des Régimes Échouent</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <h3>Les 7 Erreurs Fatales</h3>
+                        
+                        <div class="alert alert-danger">
+                            <h4>Erreur #1 : Déficit Trop Agressif</h4>
+                            <p><strong>Ce qu'ils font :</strong> Couper 800-1000 calories d'un coup</p>
+                            <p><strong>Conséquence :</strong> Fatigue extrême, perte musculaire, métabolisme ralenti, faim incontrôlable</p>
+                            <p><strong>Impact :</strong> Abandon en 2-4 semaines ou stagnation rapide</p>
+                        </div>
+
+                        <div class="alert alert-danger">
+                            <h4>Erreur #2 : Coupe des Glucides</h4>
+                            <p><strong>Ce qu'ils font :</strong> Passer en cétogène ou très faible glucides</p>
+                            <p><strong>Conséquence :</strong> Perte d'eau initiale (illusion), performance effondrée, difficulté à maintenir intensité</p>
+                            <p><strong>Impact :</strong> Perte musculaire accélérée, métabolisme ralenti</p>
+                        </div>
+
+                        <div class="alert alert-danger">
+                            <h4>Erreur #3 : Protéines Insuffisantes</h4>
+                            <p><strong>Ce qu'ils font :</strong> 1-1,5 g/kg de protéines</p>
+                            <p><strong>Conséquence :</strong> Catabolisme musculaire, satiété réduite, récupération compromise</p>
+                            <p><strong>Impact :</strong> Corps "skinny fat" avec métabolisme détruit</p>
+                        </div>
+
+                        <table style="margin-top: 40px;">
+                            <thead>
+                                <tr>
+                                    <th>Aspect</th>
+                                    <th>Approche Standard</th>
+                                    <th>Approche Structurée</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Déficit initial</strong></td>
+                                    <td class="bad">-800 à -1000 kcal</td>
+                                    <td class="good">-300 à -500 kcal (15-20%)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Perte hebdomadaire</strong></td>
+                                    <td class="bad">1-2 kg (non durable)</td>
+                                    <td class="good">0,5-1% du poids (0,4-0,9 kg)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Protéines</strong></td>
+                                    <td class="bad">1-1,5 g/kg</td>
+                                    <td class="good">2,2 g/kg minimum</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Glucides</strong></td>
+                                    <td class="bad">Coupés ou très bas</td>
+                                    <td class="good">Maintenus pour performance</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Durée -20 kg</strong></td>
+                                    <td class="bad">18-24 mois (si jamais atteint)</td>
+                                    <td class="good">5-8 mois</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Reprise de poids</strong></td>
+                                    <td class="bad">80-90% dans l'année</td>
+                                    <td class="good">10-20% (contrôlable)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>2. Le Principe du Déficit Intelligent</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <h3>La Règle d'Or : 0,5-1% du Poids Corporel/Semaine</h3>
+                        
+                        <div class="alert alert-info">
+                            <h4>Pourquoi Cette Vitesse ?</h4>
+                            <p><strong>Science :</strong> Au-delà de 1% du poids/semaine, le risque de perte musculaire augmente exponentiellement</p>
+                            <p><strong>Pratique :</strong> Cette vitesse permet de maintenir performance, récupération et adhérence</p>
+                            <p><strong>Résultat :</strong> Maximum de gras perdu, minimum de muscle perdu</p>
+                        </div>
+
+                        <div class="formula">
+                            Perte Hebdomadaire Optimale = Poids Actuel × 0,5% à 1%
+                        </div>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Poids Actuel</th>
+                                    <th>Perte Min/Semaine</th>
+                                    <th>Perte Max/Semaine</th>
+                                    <th>Perte Mensuelle</th>
+                                    <th>-20 kg en</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>80 kg</td>
+                                    <td>0,4 kg</td>
+                                    <td>0,8 kg</td>
+                                    <td>1,6-3,2 kg</td>
+                                    <td>6-12 mois</td>
+                                </tr>
+                                <tr>
+                                    <td>90 kg</td>
+                                    <td>0,45 kg</td>
+                                    <td>0,9 kg</td>
+                                    <td>1,8-3,6 kg</td>
+                                    <td>5-11 mois</td>
+                                </tr>
+                                <tr>
+                                    <td>100 kg</td>
+                                    <td>0,5 kg</td>
+                                    <td>1 kg</td>
+                                    <td>2-4 kg</td>
+                                    <td>5-10 mois</td>
+                                </tr>
+                                <tr>
+                                    <td>110 kg</td>
+                                    <td>0,55 kg</td>
+                                    <td>1,1 kg</td>
+                                    <td>2,2-4,4 kg</td>
+                                    <td>4,5-9 mois</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="calculator">
+                            <h4>Calculateur de Déficit Calorique</h4>
+                            
+                            <div class="input-group">
+                                <label>Poids actuel (kg)</label>
+                                <input type="number" id="weight" placeholder="Ex: 90">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Maintenance calorique estimée (kcal)</label>
+                                <input type="number" id="maintenance" placeholder="Ex: 2500">
+                            </div>
+                            
+                            <button class="btn" onclick="calculateDeficit()">Calculer Mon Déficit</button>
+                            
+                            <div id="deficitResult" style="display: none;" class="result">
+                                <h5>Tes Paramètres de Départ</h5>
+                                <div id="deficitOutput"></div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <h4>Quand Choisir 0,5% vs 1% ?</h4>
+                            <p><strong>0,5% (conservateur) si :</strong></p>
+                            <ul>
+                                <li>Tu es déjà assez sec (&lt;15% BF)</li>
+                                <li>Tu veux maximiser la rétention musculaire</li>
+                                <li>Tu as un historique de régimes yo-yo</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>1% (agressif mais contrôlé) si :</strong></p>
+                            <ul>
+                                <li>Tu es en surpoids significatif (&gt;20% BF)</li>
+                                <li>C'est ton premier déficit structuré</li>
+                                <li>Tu veux des résultats visibles rapidement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>3. La Protection Musculaire</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="alert alert-info">
+                            <h4>Le Muscle = Ton Métabolisme</h4>
+                            <p><strong>Fait :</strong> 1 kg de muscle brûle ~13 kcal/jour au repos (vs 4,5 kcal pour graisse)</p>
+                            <p><strong>Impact :</strong> Perdre 5 kg de muscle = -65 kcal/jour = -23 400 kcal/an</p>
+                            <p><strong>Résultat :</strong> Effet rebond quasi-garanti + corps "skinny fat"</p>
+                        </div>
+
+                        <h3>Les 4 Piliers de la Protection Musculaire</h3>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>Pilier #1 : Protéines Élevées (2,2 g/kg minimum)</h4>
+                                <p><strong>Pourquoi :</strong> En déficit, les besoins protéiques augmentent pour prévenir le catabolisme</p>
+                                <p><strong>Science :</strong> Études montrent que 2-2,4 g/kg optimise la rétention musculaire</p>
+                                <p><strong>Bonus :</strong> Effet thermique élevé (25-30%) + satiété maximale</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Pilier #2 : Intensité d'Entraînement Maintenue</h4>
+                                <p><strong>Principe :</strong> Le muscle doit recevoir un signal constant qu'il est nécessaire</p>
+                                <p><strong>Pratique :</strong> Maintenir charges, viser RPE 8-9 sur séries clés</p>
+                                <p><strong>Erreur fatale :</strong> Passer en "mode endurance" = signal de ne plus avoir besoin de muscle</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Pilier #3 : Récupération Optimisée</h4>
+                                <p><strong>Sommeil :</strong> 7-9h/nuit non négociable (GH et testostérone produites pendant sommeil)</p>
+                                <p><strong>Stress :</strong> Cortisol élevé = catabolisme accéléré</p>
+                                <p><strong>Deload :</strong> Semaine allégée toutes les 4-6 semaines</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Pilier #4 : Vitesse de Perte Contrôlée</h4>
+                                <p><strong>Rappel :</strong> 0,5-1% du poids/semaine maximum</p>
+                                <p><strong>Raison :</strong> Au-delà, impossible de fournir assez de protéines et stimulus pour préserver muscle</p>
+                            </div>
+                        </div>
+
+                        <div class="calculator">
+                            <h4>Calculateur de Protéines</h4>
+                            
+                            <div class="input-group">
+                                <label>Poids actuel (kg)</label>
+                                <input type="number" id="proteinWeight" placeholder="Ex: 90">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Objectif</label>
+                                <select id="proteinGoal">
+                                    <option value="2.0">Conservation (2.0 g/kg)</option>
+                                    <option value="2.2" selected>Optimal (2.2 g/kg)</option>
+                                    <option value="2.4">Agressif (2.4 g/kg)</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn" onclick="calculateProtein()">Calculer Mes Protéines</button>
+                            
+                            <div id="proteinResult" style="display: none;" class="result">
+                                <h5>Tes Besoins Protéiques</h5>
+                                <div id="proteinOutput"></div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success">
+                            <h4>Répartition Protéique Optimale</h4>
+                            <p><strong>Fréquence :</strong> 4-5 repas/jour minimum</p>
+                            <p><strong>Quantité par repas :</strong> 30-50g de protéines</p>
+                            <p><strong>Timing optimal :</strong></p>
+                            <ul>
+                                <li>Réveil : 40-50g (casser le jeûne nocturne)</li>
+                                <li>Pré-training : 30-40g (2-3h avant)</li>
+                                <li>Post-training : 40-50g (dans les 2h)</li>
+                                <li>Avant sommeil : 30-40g (caséine idéale)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>4. La Gestion des Glucides</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="alert alert-danger">
+                            <h4>Le Mythe du "Low Carb pour Sécher"</h4>
+                            <p><strong>Réalité :</strong> Les glucides ne font pas grossir. L'excès calorique fait grossir.</p>
+                            <p><strong>Vérité :</strong> En déficit, tu perdras du gras même avec 300g de glucides/jour</p>
+                            <p><strong>Problème Low Carb :</strong></p>
+                            <ul>
+                                <li>Perte d'eau = illusion de progrès rapide</li>
+                                <li>Performance effondrée (glycogène = carburant muscle)</li>
+                                <li>Récupération compromise</li>
+                                <li>Difficulté à maintenir intensité = perte musculaire</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula">
+                            Calories Totales - (Protéines × 4) - (Lipides × 9) = Calories Glucides<br>
+                            Calories Glucides ÷ 4 = Grammes de Glucides
+                        </div>
+
+                        <div class="calculator">
+                            <h4>Calculateur de Macros Complètes</h4>
+                            
+                            <div class="input-group">
+                                <label>Poids actuel (kg)</label>
+                                <input type="number" id="macroWeight" placeholder="Ex: 90">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Calories cibles quotidiennes</label>
+                                <input type="number" id="macroCalories" placeholder="Ex: 2100">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Niveau d'activité</label>
+                                <select id="activityLevel">
+                                    <option value="low">Sédentaire (lipides 1.0 g/kg)</option>
+                                    <option value="medium" selected>Modéré (lipides 0.8 g/kg)</option>
+                                    <option value="high">Très actif (lipides 0.7 g/kg)</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn" onclick="calculateMacros()">Calculer Mes Macros</button>
+                            
+                            <div id="macroResult" style="display: none;" class="result">
+                                <h5>Tes Macros Optimales</h5>
+                                <div id="macroOutput"></div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success">
+                            <h4>Stratégie de Répartition Glucides</h4>
+                            <p><strong>Principe :</strong> Concentrer glucides autour de l'entraînement</p>
+                            <p style="margin-top: 15px;"><strong>Répartition Optimale (exemple 230g/jour) :</strong></p>
+                            <ul>
+                                <li>Petit-déjeuner : 40-50g (avoine, fruits)</li>
+                                <li>Pré-training (2-3h avant) : 60-80g (riz, patate douce)</li>
+                                <li>Post-training (dans les 2h) : 80-100g (source rapide)</li>
+                                <li>Collation/Dîner : 30-50g (glucides complexes)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 5 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>5. Le Protocole d'Ajustement</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="alert alert-info">
+                            <h4>Le Principe d'Adaptation Métabolique</h4>
+                            <p><strong>Réalité :</strong> Ton corps s'adapte constamment au déficit</p>
+                            <p><strong>Mécanismes :</strong> Réduction NEAT, baisse température, efficacité digestive, diminution T3</p>
+                            <p><strong>Impact :</strong> Ta maintenance baisse de 10-15% au-delà de la perte de poids</p>
+                            <p><strong>Solution :</strong> Ajustements progressifs toutes les 2 semaines</p>
+                        </div>
+
+                        <h3>Matrice de Décision (Check Toutes les 2 Semaines)</h3>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Situation</th>
+                                    <th>Signaux</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="good"><strong>Progrès Optimal</strong></td>
+                                    <td>
+                                        • Perte 0,5-1%/semaine<br>
+                                        • Énergie stable<br>
+                                        • Performance maintenue
+                                    </td>
+                                    <td class="good"><strong>Ne rien changer</strong><br>Continuer protocole</td>
+                                </tr>
+                                <tr>
+                                    <td class="bad"><strong>Stagnation</strong></td>
+                                    <td>
+                                        • Poids stable 2 semaines<br>
+                                        • Tour taille stable<br>
+                                        • Énergie correcte
+                                    </td>
+                                    <td class="bad"><strong>Réduire calories</strong><br>-100-150 kcal</td>
+                                </tr>
+                                <tr>
+                                    <td class="bad"><strong>Plateau + Fatigue</strong></td>
+                                    <td>
+                                        • Poids stable 2+ semaines<br>
+                                        • Énergie &lt;5/10<br>
+                                        • Faim intense
+                                    </td>
+                                    <td class="bad"><strong>Diet Break</strong><br>Maintenance 7-14 jours</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert alert-success">
+                            <h4>Checklist d'Évaluation Bi-Hebdomadaire</h4>
+                            <ul class="checklist">
+                                <li><input type="checkbox"> Poids moyen semaine N vs N-2 calculé</li>
+                                <li><input type="checkbox"> Évolution = -0,5 à -1% ? (objectif atteint)</li>
+                                <li><input type="checkbox"> Tour de taille mesuré et comparé</li>
+                                <li><input type="checkbox"> Photos prises et comparées</li>
+                                <li><input type="checkbox"> Performance training analysée (charges stables ?)</li>
+                                <li><input type="checkbox"> Moyennes bien-être calculées</li>
+                                <li><input type="checkbox"> Conformité nutritionnelle &gt;85% ?</li>
+                                <li><input type="checkbox"> Décision prise selon matrice</li>
+                                <li><input type="checkbox"> Ajustement macros effectué si nécessaire</li>
+                                <li><input type="checkbox"> Objectifs 2 prochaines semaines définis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 6 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>6. La Stratégie Anti-Reprise</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="alert alert-success">
+                            <h4>Le Protocole de Remontée Calorique (Reverse Diet)</h4>
+                            <p><strong>Objectif :</strong> Remonter calories progressivement sans reprise de gras</p>
+                            <p><strong>Durée :</strong> 6-12 semaines (moitié du temps en déficit)</p>
+                            <p><strong>Principe :</strong> Augmentation +100-200 kcal toutes les 1-2 semaines</p>
+                        </div>
+
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>Semaines 1-2 : +150 kcal (Glucides)</h4>
+                                <p><strong>De :</strong> 1900 kcal → <strong>À :</strong> 2050 kcal</p>
+                                <p><strong>Attente :</strong> Poids stable ou +0,5 kg (eau/glycogène)</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Semaines 3-4 : +150 kcal (Glucides + Lipides)</h4>
+                                <p><strong>À :</strong> 2200 kcal</p>
+                                <p><strong>Monitoring :</strong> Tour de taille doit rester stable</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Semaines 5-6 : +150 kcal</h4>
+                                <p><strong>À :</strong> 2350 kcal</p>
+                                <p><strong>Évaluation :</strong> Énergie et récupération s'améliorent</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Semaines 7-8 : +100-150 kcal (Final)</h4>
+                                <p><strong>À :</strong> 2450-2500 kcal (nouvelle maintenance)</p>
+                                <p><strong>Résultat :</strong> Poids stable, métabolisme restauré</p>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success">
+                            <h4>Stratégies pour Maintenir le Poids Perdu</h4>
+                            <p><strong>1. Tracking Simplifié :</strong> Peser 1-2x/semaine, photos mensuelles</p>
+                            <p><strong>2. Règles 80/20 :</strong> Protéines 1,8-2g/kg minimum, 20% calories "libres"</p>
+                            <p><strong>3. Entraînement Maintenu :</strong> 3-4x/semaine, intensité constante</p>
+                            <p><strong>4. Circuit Breaker :</strong> Si +3-4 kg → mini-cut 2-3 semaines</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 7 -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>7. Plan d'Action 30 Jours</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <h3>Semaine -1 : Préparation</h3>
+                        
+                        <ul class="checklist">
+                            <li><input type="checkbox"> Calculer maintenance calorique (tracker 7 jours)</li>
+                            <li><input type="checkbox"> Photos baseline (face, côté, dos)</li>
+                            <li><input type="checkbox"> Mesures baseline (poids, tour taille, bras, cuisse)</li>
+                            <li><input type="checkbox"> Performance baseline (1RM ou charges 5 reps)</li>
+                            <li><input type="checkbox"> Définir objectif (poids cible, timeline)</li>
+                            <li><input type="checkbox"> Préparer environnement (courses, frigo)</li>
+                            <li><input type="checkbox"> Setup tracking (app nutrition, balance, tableau)</li>
+                        </ul>
+
+                        <h3>Template Journée Type (90 kg, 2200 kcal)</h3>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Repas</th>
+                                    <th>Timing</th>
+                                    <th>Exemple</th>
+                                    <th>Macros (P/L/G)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Petit-déjeuner</strong></td>
+                                    <td>7h-8h</td>
+                                    <td>100g avoine + 3 œufs + 1 banane</td>
+                                    <td>40g / 20g / 80g</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Collation</strong></td>
+                                    <td>11h</td>
+                                    <td>40g whey + 1 pomme</td>
+                                    <td>30g / 2g / 20g</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Déjeuner</strong></td>
+                                    <td>13h</td>
+                                    <td>200g poulet + 120g riz + brocoli</td>
+                                    <td>50g / 15g / 90g</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Post-training</strong></td>
+                                    <td>17h30</td>
+                                    <td>40g whey + 100g riz + 2 bananes</td>
+                                    <td>35g / 2g / 100g</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dîner</strong></td>
+                                    <td>20h</td>
+                                    <td>180g saumon + 80g patate douce</td>
+                                    <td>45g / 20g / 30g</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert alert-success">
+                            <h4>Checklist Succès Premier Mois</h4>
+                            <ul class="checklist">
+                                <li><input type="checkbox"> Perte 2-4 kg total</li>
+                                <li><input type="checkbox"> Énergie globalement stable</li>
+                                <li><input type="checkbox"> Charges maintenues à ±5%</li>
+                                <li><input type="checkbox"> Adhérence &gt;85% (24+ jours/30)</li>
+                                <li><input type="checkbox"> Sommeil 7+ heures (80% des nuits)</li>
+                                <li><input type="checkbox"> Pas de compulsions majeures</li>
+                                <li><input type="checkbox"> Routine établie</li>
+                                <li><input type="checkbox"> Photos montrent changements visibles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>FAQ - Questions Fréquentes</h2>
+                    <span class="toggle">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="alert alert-info">
+                            <h4>Q1 : Combien de temps pour perdre 20 kg ?</h4>
+                            <p><strong>R :</strong> 5-10 mois selon poids départ. Ex: 100 kg → 80 kg = 6-8 mois</p>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h4>Q2 : Que faire si je stagne après 2 semaines ?</h4>
+                            <p><strong>R :</strong> 1) Vérifier tracking précis, 2) Si vraie stagnation : réduire 100-150 kcal, 3) Si fatigue : diet break 7-10 jours</p>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h4>Q3 : Dois-je faire du cardio ?</h4>
+                            <p><strong>R :</strong> Non obligatoire. Si ajout : 2-3x/semaine marche 30-45 min OU 1-2x LISS 20-30 min</p>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h4>Q4 : Puis-je boire de l'alcool ?</h4>
+                            <p><strong>R :</strong> Occasionnellement. Limite 1-2 verres/semaine. Compter calories alcool (7 kcal/g)</p>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h4>Q5 : Quels compléments sont utiles ?</h4>
+                            <p><strong>R :</strong> Essentiels : Whey protein, Créatine 5g/jour, Vitamine D + Oméga-3. Optionnels : Multivitamines, Magnésium/Zinc</p>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h4>Q6 : Comment savoir si je perds du gras ou du muscle ?</h4>
+                            <p><strong>R :</strong> Gras : Tour taille diminue, définition améliorée, charges maintenues. Muscle : Chute force &gt;15%, aspect "skinny fat"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FINAL CHECKLIST -->
+            <div class="final-checklist">
+                <h2>ES-TU PRÊT À SÉCHER CORRECTEMENT ?</h2>
+                <p style="text-align: center; margin-bottom: 35px; color: #a1a1aa; font-size: 1.05em;">
+                    Valide ces 15 points avant de commencer ton déficit
+                </p>
+                
+                <ul class="checklist">
+                    <li><input type="checkbox"> <strong>Je comprends que la perte durable prend 5-10 mois pour -20 kg</strong></li>
+                    <li><input type="checkbox"> <strong>J'ai calculé ma maintenance calorique réelle (tracking 7 jours)</strong></li>
+                    <li><input type="checkbox"> <strong>Mon déficit initial est de 15-20% maximum (300-500 kcal)</strong></li>
+                    <li><input type="checkbox"> <strong>Mes protéines sont à 2,2 g/kg minimum</strong></li>
+                    <li><input type="checkbox"> <strong>Je maintiens mes glucides pour la performance</strong></li>
+                    <li><input type="checkbox"> <strong>J'ai un plan d'entraînement avec intensité maintenue</strong></li>
+                    <li><input type="checkbox"> <strong>Je vais tracker quotidiennement pendant 30 jours minimum</strong></li>
+                    <li><input type="checkbox"> <strong>J'ai pris mes mesures et photos baseline</strong></li>
+                    <li><input type="checkbox"> <strong>Je vais évaluer mes progrès toutes les 2 semaines</strong></li>
+                    <li><input type="checkbox"> <strong>Je sais comment ajuster si stagnation (-100-150 kcal)</strong></li>
+                    <li><input type="checkbox"> <strong>Je ne vais PAS faire de cardio excessif</strong></li>
+                    <li><input type="checkbox"> <strong>Je dormirai 7-9h par nuit</strong></li>
+                    <li><input type="checkbox"> <strong>J'accepte les fluctuations quotidiennes de poids</strong></li>
+                    <li><input type="checkbox"> <strong>J'ai une stratégie de sortie (reverse diet) planifiée</strong></li>
+                    <li><input type="checkbox"> <strong>Je suis engagé pour 6+ mois minimum</strong></li>
+                </ul>
+
+                <div style="margin-top: 50px; padding: 40px; background: #18181b; border: 1px solid #27272a; text-align: center; box-shadow: 0 0 30px rgba(59, 130, 246, 0.2), inset 0 0 30px rgba(59, 130, 246, 0.05);">
+                    <h3 style="margin-bottom: 20px; font-size: 1.8em; color: #fafafa;">Tu as validé tous les points ?</h3>
+                    <p style="font-size: 1.15em; line-height: 1.9; color: #d4d4d8;">
+                        Tu es maintenant équipé du framework complet pour perdre 10-30 kg durablement.<br><br>
+                        <strong style="color: #fafafa;">Pas de régime miracle. Pas de solution rapide.</strong><br>
+                        Juste de la science, de la structure, et de la discipline intelligente.<br><br>
+                        <strong style="font-size: 1.3em; color: #3b82f6; text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);">Transforme ton physique. Pour de bon.</strong>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        function calculateDeficit() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const maintenance = parseFloat(document.getElementById('maintenance').value);
+            
+            if (!weight || !maintenance) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            const minLoss = (weight * 0.005).toFixed(2);
+            const maxLoss = (weight * 0.01).toFixed(2);
+            const deficit15 = Math.round(maintenance * 0.15);
+            const deficit20 = Math.round(maintenance * 0.20);
+            const deficit25 = Math.round(maintenance * 0.25);
+            
+            const cal15 = maintenance - deficit15;
+            const cal20 = maintenance - deficit20;
+            const cal25 = maintenance - deficit25;
+
+            const output = `
+                <p><strong>Poids actuel :</strong> ${weight} kg</p>
+                <p><strong>Maintenance estimée :</strong> ${maintenance} kcal/jour</p>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #27272a;">
+                <p><strong>Objectif perte hebdomadaire :</strong> ${minLoss} à ${maxLoss} kg/semaine</p>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #27272a;">
+                <p><strong>Options de déficit :</strong></p>
+                <ul style="margin-left: 20px; margin-top: 15px; font-size: 1em;">
+                    <li style="margin: 8px 0;">Conservateur (15%) : ${cal15} kcal/jour (-${deficit15} kcal)</li>
+                    <li style="margin: 8px 0;">Standard (20%) : ${cal20} kcal/jour (-${deficit20} kcal) <span style="color: #10b981; font-weight: 600; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">← Recommandé</span></li>
+                    <li style="margin: 8px 0;">Agressif (25%) : ${cal25} kcal/jour (-${deficit25} kcal)</li>
+                </ul>
+                <p style="margin-top: 20px; padding: 15px; background: #18181b; border-left: 3px solid #10b981;">
+                    <strong style="color: #10b981;">Recommandation :</strong> Commencer à ${cal20} kcal/jour et ajuster selon résultats après 2 semaines.
+                </p>
+            `;
+
+            document.getElementById('deficitOutput').innerHTML = output;
+            document.getElementById('deficitResult').style.display = 'block';
+        }
+
+        function calculateProtein() {
+            const weight = parseFloat(document.getElementById('proteinWeight').value);
+            const goal = parseFloat(document.getElementById('proteinGoal').value);
+            
+            if (!weight) {
+                alert('Veuillez entrer votre poids');
+                return;
+            }
+
+            const protein = Math.round(weight * goal);
+            const perMeal4 = Math.round(protein / 4);
+            const perMeal5 = Math.round(protein / 5);
+
+            const output = `
+                <p><strong>Poids :</strong> ${weight} kg</p>
+                <p><strong>Objectif :</strong> ${goal} g/kg</p>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #27272a;">
+                <p style="font-size: 1.3em; color: #10b981; font-weight: 600; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">Protéines quotidiennes : ${protein}g</p>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #27272a;">
+                <p><strong>Répartition recommandée :</strong></p>
+                <ul style="margin-left: 20px; margin-top: 15px; font-size: 1em;">
+                    <li style="margin: 8px 0;">4 repas/jour : ~${perMeal4}g par repas</li>
+                    <li style="margin: 8px 0;">5 repas/jour : ~${perMeal5}g par repas (optimal)</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Équivalents :</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li style="margin: 8px 0;">${protein}g = ${Math.round((protein / 25) * 100)}g poulet/dinde</li>
+                    <li style="margin: 8px 0;">${protein}g = ${Math.round((protein / 30) * 40)}g whey protein</li>
+                    <li style="margin: 8px 0;">${protein}g = ${Math.round(protein / 13)} œufs entiers</li>
+                </ul>
+            `;
+
+            document.getElementById('proteinOutput').innerHTML = output;
+            document.getElementById('proteinResult').style.display = 'block';
+        }
+
+        function calculateMacros() {
+            const weight = parseFloat(document.getElementById('macroWeight').value);
+            const calories = parseFloat(document.getElementById('macroCalories').value);
+            const activity = document.getElementById('activityLevel').value;
+            
+            if (!weight || !calories) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            const protein = Math.round(weight * 2.2);
+            
+            let fatMultiplier;
+            if (activity === 'low') fatMultiplier = 1.0;
+            else if (activity === 'medium') fatMultiplier = 0.8;
+            else fatMultiplier = 0.7;
+            
+            const fat = Math.round(weight * fatMultiplier);
+            
+            const proteinCal = protein * 4;
+            const fatCal = fat * 9;
+            const carbCal = calories - proteinCal - fatCal;
+            const carbs = Math.round(carbCal / 4);
+
+            const output = `
+                <p><strong>Poids :</strong> ${weight} kg</p>
+                <p><strong>Calories cibles :</strong> ${calories} kcal/jour</p>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #27272a;">
+                <h4 style="color: #3b82f6; margin-bottom: 20px; font-size: 1.2em; text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);">Tes Macros Quotidiennes</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 25px 0; background: #27272a; border: 1px solid #27272a;">
+                    <div style="text-align: center; padding: 25px; background: #18181b;">
+                        <div style="font-size: 2.2em; color: #3b82f6; font-weight: 700; text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);">${protein}g</div>
+                        <div style="color: #a1a1aa; margin-top: 10px; font-weight: 500; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.05em;">Protéines</div>
+                        <div style="font-size: 0.9em; color: #71717a; margin-top: 8px;">${proteinCal} kcal</div>
+                    </div>
+                    <div style="text-align: center; padding: 25px; background: #18181b;">
+                        <div style="font-size: 2.2em; color: #f59e0b; font-weight: 700; text-shadow: 0 0 15px rgba(245, 158, 11, 0.5);">${fat}g</div>
+                        <div style="color: #a1a1aa; margin-top: 10px; font-weight: 500; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.05em;">Lipides</div>
+                        <div style="font-size: 0.9em; color: #71717a; margin-top: 8px;">${fatCal} kcal</div>
+                    </div>
+                    <div style="text-align: center; padding: 25px; background: #18181b;">
+                        <div style="font-size: 2.2em; color: #10b981; font-weight: 700; text-shadow: 0 0 15px rgba(16, 185, 129, 0.5);">${carbs}g</div>
+                        <div style="color: #a1a1aa; margin-top: 10px; font-weight: 500; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.05em;">Glucides</div>
+                        <div style="font-size: 0.9em; color: #71717a; margin-top: 8px;">${carbCal} kcal</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1em;"><strong>Répartition :</strong> ${Math.round((proteinCal/calories)*100)}% Protéines / ${Math.round((fatCal/calories)*100)}% Lipides / ${Math.round((carbCal/calories)*100)}% Glucides</p>
+            `;
+
+            document.getElementById('macroOutput').innerHTML = output;
+            document.getElementById('macroResult').style.display = 'block';
+        }
+
+        // Ouvrir la première section par défaut
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstSection = document.querySelector('.section-header');
+            if (firstSection) {
+                toggleSection(firstSection);
+            }
+        });
+    </script>
+</body>
+</html>
